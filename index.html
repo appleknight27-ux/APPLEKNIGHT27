@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>iPhone open box y sellados en Perú | Apple Knight</title>
+<!-- Lo que muestra Google debajo del título. Si cambia tu precio más bajo, cámbialo también aquí. -->
+<meta name="description" content="iPhone open box y sellados en Perú, desde S/ 1,400. Con garantía escrita, envíos a todo el país y pago con Yape, Plin o transferencia. Pide por WhatsApp.">
+<!-- Lo que se ve al compartir la página -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="Apple Knight">
+<meta property="og:title" content="iPhone open box y sellados en Perú">
+<meta property="og:description" content="Pon tu presupuesto, mira qué iPhone te alcanza y pide por WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bfd5ea">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Datos de la tienda para buscadores -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "Apple Knight",
+  "description": "Tienda independiente de iPhone open box y sellados con envíos a todo el Perú.",
+  "telephone": "+51987074195",
+  "areaServed": { "@type": "Country", "name": "Perú" },
+  "sameAs": ["https://www.instagram.com/appleknight27", "https://www.tiktok.com/@appleknight_27"]
+}
+</script>
+</head>
+<body>
+
+<!-- ÍCONOS: se dibujan una vez aquí y se usan en toda la página -->
+<svg hidden>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+  <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20.5C5 15.6 2.8 12.2 2.8 8.7A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 9.2 2.3c0 3.5-2.2 6.9-9.2 11.8Z"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-sigue" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8.5 6v12M15.5 6v12"/></symbol>
+  <symbol id="i-girar" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></symbol>
+  <symbol id="i-si" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<a class="boton saltar" href="#catalogo">Ir al catálogo</a>
+
+<!-- CABECERA -->
+<header>
+  <a class="marca" href="#inicio" aria-label="Apple Knight, inicio"><img src="img/logo.png" alt="" width="272" height="360"><span translate="no">Apple Knight</span></a>
+  <button type="button" class="abre-menu" popovertarget="menu">Menú</button>
+  <nav id="menu" popover aria-label="Secciones">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#comparar">Comparar</a>
+    <a href="#compra">Cómo comprar</a>
+    <a href="#garantia">Garantía</a>
+    <a href="#nosotros">Nosotros</a>
+  </nav>
+  <a class="boton" href="https://wa.me/51987074195" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main>
+<!-- PORTADA Y PRESUPUESTO: los iPhone los pone js/app.js, ordenados por precio -->
+<section class="portada" id="inicio">
+  <div class="saludo">
+    <h1>¿Cuánto quieres gastar en tu iPhone?</h1>
+    <p>Open box y sellados, con garantía escrita y envíos a todo el Perú.</p>
+  </div>
+  <div class="vitrina" id="vitrina" aria-hidden="true"></div>
+  <div class="mostrador" id="presupuesto">
+    <label class="oculto" for="monto">Tu presupuesto en soles</label>
+    <input type="range" id="monto">
+    <div class="extremos" aria-hidden="true"><span id="monto-min"></span><span>Sin límite</span></div>
+    <div class="resultado">
+      <output id="monto-texto" for="monto"></output>
+      <p id="alcance" aria-live="polite"></p>
+      <a class="boton claro" href="#catalogo" id="ver-alcance">Ver catálogo</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO: los estantes los dibuja js/app.js -->
+<section id="catalogo" aria-labelledby="catalogo-titulo">
+  <div class="cabeza ancho">
+    <h2 id="catalogo-titulo">Elige tu iPhone</h2>
+    <label class="buscador">
+      <svg aria-hidden="true"><use href="#i-buscar"/></svg>
+      <input type="search" id="buscar" name="buscar" placeholder="Por ejemplo, 15 Pro…" aria-label="Buscar modelo" autocomplete="off" spellcheck="false">
+    </label>
+  </div>
+  <form id="filtros">
+    <div class="fila">
+      <fieldset><legend>Estado</legend>
+        <label><input type="radio" name="estado" value="todos" checked><span>Todos</span></label>
+        <label><input type="radio" name="estado" value="openbox"><span>Open box</span></label>
+        <label><input type="radio" name="estado" value="sellado"><span>Sellados</span></label>
+        <label><input type="radio" name="estado" value="guardados"><span>Guardados <b id="total"></b></span></label>
+      </fieldset>
+      <fieldset><legend>Serie</legend>
+        <label><input type="radio" name="serie" value="todos" checked><span>Todas</span></label>
+        <label><input type="radio" name="serie" value="17"><span>17</span></label>
+        <label><input type="radio" name="serie" value="16"><span>16</span></label>
+        <label><input type="radio" name="serie" value="15"><span>15</span></label>
+        <label><input type="radio" name="serie" value="14"><span>14</span></label>
+        <label><input type="radio" name="serie" value="13"><span>13</span></label>
+      </fieldset>
+      <button type="button" id="quitar-monto" hidden></button>
+      <select id="orden" aria-label="Ordenar">
+        <option value="serie">Más recientes</option>
+        <option value="menor">Menor precio</option>
+        <option value="mayor">Mayor precio</option>
+      </select>
+    </div>
+  </form>
+  <p id="cuantos" class="oculto" role="status"></p>
+  <div id="muro" class="ancho"></div>
+  <div id="pie-muro" class="ancho"></div>
+  <noscript><p class="ancho">Para ver los precios activa JavaScript o escríbenos por WhatsApp al 987 074 195.</p></noscript>
+</section>
+
+<!-- OPEN BOX O SELLADO: los precios del ejemplo salen de js/productos.js -->
+<section class="estados ancho" id="estados">
+  <h2>¿Open box o sellado?</h2>
+  <div class="dos">
+    <article>
+      <img src="img/rueda/equipo-en-mano.webp" alt="iPhone con sus tres cámaras sostenido en la mano, junto a su caja" loading="lazy" width="600" height="800">
+      <div><h3>Open box</h3><p>Como nuevo, con la caja abierta y a menor precio.</p>
+        <button type="button" class="enlace" data-estado="openbox">Ver los open box</button></div>
+    </article>
+    <article>
+      <img src="img/rueda/caja-17-pro.webp" alt="iPhone 17 Pro plateado en su caja" loading="lazy" width="600" height="800">
+      <div><h3>Sellado</h3><p>Cerrado de fábrica, para que lo estrenes tú.</p>
+        <button type="button" class="enlace" data-estado="sellado">Ver los sellados</button></div>
+    </article>
+  </div>
+  <p class="ejemplo" id="ejemplo"></p>
+</section>
+
+<!-- COMPARADOR: usa las medidas de js/medidas.js -->
+<section class="comparar" id="comparar"><div class="ancho">
+  <h2>¿Cuál te queda mejor en la mano?</h2>
+  <p class="bajada">Elige dos modelos. Los dibujos, de frente y de costado, están a la misma escala.</p>
+  <div class="comparador">
+    <div class="elegir">
+      <select id="modelo-a" aria-label="Primer modelo"></select>
+      <select id="modelo-b" aria-label="Segundo modelo"></select>
+    </div>
+    <div id="siluetas" aria-hidden="true"></div>
+    <div id="diferencias" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- INCLUYE -->
+<section class="ancho" id="incluye">
+  <h2>Tu iPhone llega con todo</h2>
+  <div class="extras">
+    <figure class="llena"><img src="img/mica.webp" alt="" loading="lazy" width="840" height="536"><figcaption><b>Mica de vidrio</b>Instalada o incluida, según disponibilidad</figcaption></figure>
+    <figure><img src="img/cargador.webp" alt="" loading="lazy" width="800" height="549"><figcaption><b>Cargador</b>De pared</figcaption></figure>
+    <figure><img src="img/cable.webp" alt="" loading="lazy" width="800" height="452"><figcaption><b>Cable USB-C</b>Original o certificado</figcaption></figure>
+    <figure class="llena"><img src="img/cases.webp" alt="" loading="lazy" width="912" height="432"><figcaption><b>Case protector</b>Silicona o TPU, según colores disponibles</figcaption></figure>
+  </div>
+</section>
+
+<!-- CÓMO COMPRAR -->
+<section class="pasos" id="compra"><div class="ancho">
+  <h2>De tu pantalla a tu puerta</h2>
+  <ol>
+    <li><b>Elige</b>Escoge estado y capacidad, y envíanos el pedido por WhatsApp.</li>
+    <li><b>Paga</b>Confirmamos el color y pagas con Yape, Plin o transferencia.</li>
+    <li><b>Preparamos</b>Verificamos, limpiamos y empaquetamos tu iPhone.</li>
+    <li><b>Recibe</b>Enviamos por agencia a todo el Perú, con guía de seguimiento.</li>
+  </ol>
+</div></section>
+
+<!-- GARANTÍA -->
+<section class="ancho garantia" id="garantia">
+  <div class="promesa">
+    <h2>Con garantía escrita</h2>
+    <p>Si algo falla, escríbenos por WhatsApp con fotos o un video. Revisamos el equipo y, si la garantía aplica, reparamos o reemplazamos la pieza sin costo.</p>
+  </div>
+  <div class="si"><h3>Sí cubre</h3>
+    <ul><li>Batería con defecto de fábrica</li><li>Señal, wifi o Bluetooth</li><li>Fallas internas de cámara</li><li>Parlante o micrófono</li><li>Pantalla con fallas que no sean por golpes</li><li>Hardware de fábrica</li></ul></div>
+  <div class="no"><h3>No cubre</h3>
+    <ul><li>Pantalla rota o con golpes</li><li>Equipo mojado o con humedad</li><li>Golpes, caídas o abolladuras</li><li>Equipo abierto por terceros</li><li>Rayaduras o desgaste por uso</li><li>Sobrecalentamiento por uso inadecuado</li></ul></div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section id="nosotros">
+  <div class="cinta" aria-hidden="true"><div>
+    <span>Desde el 27 de enero de 2026</span><span>Asesoría todos los días</span><span>Entrega en centros comerciales</span><span>Envíos a todo el Perú</span><span>Garantía escrita</span>
+  </div></div>
+
+  <!-- RUEDA DE FOTOS: para agregar una, copia una línea <figure> y cambia la foto y el texto -->
+  <div class="clientes" id="clientes">
+    <h2>Entregas y equipos reales</h2>
+    <div class="rueda" id="rueda" role="group" aria-label="Fotos de clientes y equipos. Usa las flechas para girar.">
+      <div class="disco" id="disco">
+        <figure><img src="img/rueda/entrega-parque.webp" alt="Clienta con su iPhone encendido y su cargador, junto a un hombre que levanta los pulgares" width="600" height="800"><figcaption>Entrega en persona</figcaption></figure>
+        <figure><img src="img/rueda/clienta-15-pro-max.webp" alt="Clienta con su iPhone 15 Pro Max y su cargador" width="600" height="800"><figcaption>Clienta con su iPhone 15 Pro Max</figcaption></figure>
+        <figure><img src="img/rueda/cliente-pedido.webp" alt="Cliente en la calle con las bolsas de su pedido" width="600" height="800"><figcaption>Cliente con su pedido</figcaption></figure>
+        <figure><img src="img/rueda/clienta-tienda.webp" alt="Clienta en su tienda, con un iPhone en la mano y dos cajas sobre el mostrador" width="600" height="800"><figcaption>Clienta con su celular</figcaption></figure>
+        <figure><img src="img/rueda/chico-entel.webp" alt="Chico con lentes sonriendo en la tienda" width="600" height="800"><figcaption>Asesoría en tienda</figcaption></figure>
+        <figure><img src="img/rueda/celular-pareja.webp" alt="Señora con su celular en la mano, junto a un chico con el pulgar arriba" width="600" height="800"><figcaption>Con su celular</figcaption></figure>
+        <figure><img src="img/rueda/cliente-iphone.webp" alt="Cliente con su iPhone en la mano y el pulgar arriba" width="600" height="800"><figcaption>Cliente con su iPhone</figcaption></figure>
+      </div>
+      <div class="eje">
+        <p id="pie-rueda"></p>
+        <div>
+          <button type="button" data-girar="-1" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-atras"/></svg></button>
+          <button type="button" id="pausa" aria-label="Pausar la rueda"><svg aria-hidden="true"><use href="#i-pausa"/></svg></button>
+          <button type="button" data-girar="1" aria-label="Foto siguiente"><svg aria-hidden="true"><use href="#i-sigue"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="historia ancho">
+    <div class="relato">
+      <h2>Somos Apple Knight</h2>
+      <p class="lema">Nacimos para que compres tu iPhone sin miedo a que te estafen.</p>
+      <p>Comprar un iPhone por internet no debería ser una apuesta. Por eso, el 27 de enero de 2026 abrimos una tienda virtual peruana con una idea simple: que siempre sepas qué estás comprando y a quién se lo compras.</p>
+      <p>Te asesoramos antes de que pagues, con respuestas claras y sin apuro. Después te entregamos el equipo en persona o te lo enviamos a cualquier parte del Perú, siempre con garantía escrita.</p>
+      <a class="boton" href="https://wa.me/51987074195" target="_blank" rel="noopener">Conversa con nosotros</a>
+    </div>
+    <figure class="video">
+      <video id="video" src="img/entrega-video.mp4" poster="img/entrega-video.webp" controls muted loop playsinline preload="none" width="540" height="960" aria-label="Video sin sonido: un cliente abre la caja de su iPhone en casa y lo enciende"></video>
+      <figcaption>Un cliente abre su iPhone en casa</figcaption>
+    </figure>
+    <dl class="valores">
+      <div><dt>Nuestra misión</dt><dd>Que comprar un iPhone en el Perú sea una experiencia premium: confiable, clara y con alguien que te acompañe.</dd></div>
+      <div><dt>A dónde vamos</dt><dd>Queremos abrir nuestro propio puesto, para asesorarte cara a cara y que veas tu próximo iPhone antes de llevártelo.</dd></div>
+      <div><dt>Dónde nos encuentras</dt><dd>Atendemos todos los días por WhatsApp. Entregamos en persona en centros comerciales y enviamos a todo el Perú.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer><div class="ancho">
+  <div class="cierre"><h2>¿No sabes cuál elegir?</h2>
+    <a class="boton claro" href="https://wa.me/51987074195" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></div>
+  <img src="img/logo.png" alt="Apple Knight" width="272" height="360" loading="lazy">
+  <p>
+    <a href="https://wa.me/51987074195" target="_blank" rel="noopener">WhatsApp 987 074 195</a>
+    <a href="https://www.instagram.com/appleknight27" target="_blank" rel="noopener">Instagram @appleknight27</a>
+    <a href="https://www.tiktok.com/@appleknight_27" target="_blank" rel="noopener">TikTok @appleknight_27</a>
+  </p>
+  <small>Apple Knight es una tienda independiente y no está afiliada a Apple Inc. iPhone es una marca de Apple Inc.</small>
+</div></footer>
+
+<!-- FICHA: se abre al tocar un iPhone -->
+<dialog id="ficha" aria-labelledby="ficha-nombre"></dialog>
+
+<script src="js/productos.js"></script>
+<script src="js/medidas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
