@@ -2,7 +2,8 @@
    VIDEO CON SCROLL: al bajar la página, el iPhone sale de su caja.
    Son 120 imágenes en img/secuencia/ (000.webp a 119.webp), sacadas
    de img/entrega-video.mp4. Aquí se elige cuál se ve según el scroll.
-   Si la persona pidió menos movimiento en su equipo, queda la foto fija.
+   Si la persona pidió menos movimiento en su equipo (en Windows: "Efectos
+   de animación" apagado), queda la foto fija y un botón para verlo moverse.
    ============================================================ */
 "use strict";
 {
@@ -15,6 +16,12 @@
   const ctx = lienzo.getContext("2d");
   const fotos = new Array(TOTAL);    // solo guarda las que ya cargaron
   const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+  const boton = document.getElementById("mover-video");
+
+  // Si la persona tocó el botón, se recuerda su elección en este navegador.
+  let loPidio = false;
+  try { loPidio = localStorage.getItem("video-scroll") === "si"; } catch {}
+  const seMueve = () => !menosMovimiento.matches || loPidio;
 
   let actual = 0, cuadro = 0, dibujada = -1, pasoActivo = -1, pidiendo = false;
 
@@ -80,16 +87,24 @@
     seccion.style.setProperty("--p", (actual / (TOTAL - 1)).toFixed(3));
     if (actual !== meta) mover();
   }
-  function mover() { if (!cuadro && !menosMovimiento.matches) cuadro = requestAnimationFrame(pintar); }
+  function mover() { if (!cuadro && seMueve()) cuadro = requestAnimationFrame(pintar); }
 
   // Las imágenes se piden recién cuando la sección está cerca.
   const cerca = new IntersectionObserver(([x]) => { if (x.isIntersecting) cargar(); }, { rootMargin: "60% 0px" });
 
   function preparar() {
-    const activa = !menosMovimiento.matches;
+    const activa = seMueve();
+    boton.hidden = !menosMovimiento.matches;
+    boton.textContent = activa ? "Dejar la foto fija" : "Ver el video al bajar";
     seccion.classList.toggle("activa", activa);
     if (activa) { cerca.observe(seccion); mover(); } else cerca.disconnect();
   }
+  boton.addEventListener("click", () => {
+    loPidio = !loPidio;
+    try { localStorage.setItem("video-scroll", loPidio ? "si" : "no"); } catch {}
+    preparar();
+    seccion.scrollIntoView({ behavior: "instant" });
+  });
   addEventListener("scroll", mover, { passive: true });
   addEventListener("resize", mover);
   menosMovimiento.addEventListener("change", preparar);
