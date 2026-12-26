@@ -241,6 +241,8 @@ tbody tr { border-top: 1px solid var(--linea); }
 .valores p { margin-top: 10px; color: #c9ced9; }
 .valores img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; margin-bottom: 22px; background: #15151b; }
 .valores p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.valores img.concepto { aspect-ratio: 16 / 10; object-fit: cover; }
+.valores .leyenda { margin: -12px 0 16px; font-size: 13px; color: #a8a093; text-align: left; hyphens: manual; }
 /* Entrada: primero el texto, después el video. Los tres fuegos se dibujan al llegar a ellos. */
 @media (prefers-reduced-motion: no-preference) {
   .relato > *, .nosotros .video { animation: aparece .9s var(--sale) backwards; }
