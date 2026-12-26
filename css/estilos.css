@@ -274,40 +274,6 @@ tbody tr { border-top: 1px solid var(--linea); }
 }
 
 
-/* Video con scroll. Sin la clase .activa (menos movimiento) es una foto fija con los cuatro pasos. */
-.abrir { background: #06060a; }
-.abrir .fijo { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: clamp(32px, 6vw, 104px); }
-.guion h2 { max-width: 12em; }
-.guion ol { position: relative; display: grid; gap: 22px; margin: clamp(24px, 3vw, 44px) 0 20px; padding: 0 0 0 26px; list-style: none; }
-.guion ol::before, .guion ol::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--linea); }
-.guion ol::after { background: var(--marino); transform: scaleY(var(--p, 1)); transform-origin: top; }
-.guion b { display: block; font-stretch: 125%; font-size: clamp(20px, 1.9vw, 27px); font-weight: 650; line-height: 1.2; letter-spacing: -.02em; }
-.guion span { color: var(--suave); }
-.guion .enlace { display: flex; align-items: center; width: fit-content; }
-#mover-video { margin-bottom: 8px; }
-#mover-video[hidden] { display: none; }
-.activa #mover-video { min-height: 44px; padding: 0; background: none; color: var(--suave); }
-.toma { position: relative; justify-self: center; height: min(74svh, 720px); aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: #15151b; box-shadow: 0 0 0 1px rgb(212 166 71 / .55), 0 0 60px rgb(212 166 71 / .16); }
-.toma img, .toma canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.toma canvas { opacity: 0; }
-.abrir.activa { height: 420vh; }
-.activa .fijo { position: sticky; top: 68px; height: calc(100svh - 68px); padding-block: 24px; }
-.activa .toma img { visibility: hidden; }
-.lista.activa .toma canvas { opacity: 1; }
-.activa li { transition: color .3s; }
-.activa li:not(.ahora) { color: var(--suave); }
-.activa li.ahora b { color: var(--oro-claro); }
-
-/* Pantallas bajas: todo más junto para que entre completo. */
-@media (min-width: 861px) and (max-height: 700px) {
-  .activa .guion h2 { font-size: 34px; }
-  .activa .guion ol { gap: 12px; margin: 18px 0 10px; }
-  .activa .guion b { font-size: 19px; }
-}
-@media (max-width: 860px) and (orientation: landscape) {
-  .abrir.activa .toma { left: 45%; width: 55%; }
-}
-
 /* La cinta avanza con el movimiento de la página. */
 .cinta { overflow: clip; padding: 18px 0; background: var(--marino); }
 .cinta span { color: var(--tinta); }
@@ -358,21 +324,6 @@ footer small { grid-column: 1 / -1; color: var(--suave); font-size: 15px; }
   .pasos ol { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 860px) {
-  .abrir .fijo { grid-template-columns: 1fr; }
-  .toma { height: auto; width: min(100%, 380px); }
-  /* En celular el video llena la pantalla y el texto cambia encima, abajo. */
-  .abrir.activa { height: 380vh; }
-  .activa .fijo { display: block; padding: 0; overflow: hidden; }
-  .activa .toma { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
-  .activa .toma::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#06060a 0%, rgb(6 6 10 / .78) 15%, transparent 34%, transparent 52%, rgb(6 6 10 / .86) 78%, #06060a 100%); }
-  .activa .guion { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; padding: 20px var(--lado) 16px; }
-  .activa .guion h2 { font-size: clamp(24px, 7vw, 34px); }
-  .activa .guion ol { display: grid; margin: auto 0 8px; padding: 0 0 0 18px; }
-  .activa .guion li { grid-area: 1 / 1; opacity: 0; transition: opacity .25s; }
-  .activa .guion li.ahora { opacity: 1; }
-  .activa .guion b { font-size: 25px; }
-  .activa .guion span { color: var(--texto); }
-  .activa .guion :is(.enlace, .boton) { align-self: start; margin: 0; }
   body { font-size: 16px; }
   .abre-menu { display: block; }
   nav { display: none; }
