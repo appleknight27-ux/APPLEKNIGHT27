@@ -7,7 +7,7 @@
   const NUMERO = "2027";
   const ANO_NUEVO = new Date("2027-01-01T00:00:00-05:00");   // hora de Perú
   const FIN = new Date("2027-02-01T00:00:00-05:00");
-  const COLORES = ["#ffffff", "#c9a2ff", "#ffd98a", "#e4d6f5"];
+  const COLORES = ["#ffd76a", "#fff4d6", "#e8ecf5", "#c9a24a", "#ffffff"];
 
   const el = (id) => document.getElementById(id);
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -32,7 +32,7 @@
     const azar = (a, b) => a + Math.random() * (b - a);
     const frena = (t) => 1 - (1 - Math.min(1, t)) ** 3;
     const suave = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
-    let ancho, alto, cifras = [], sueltos = [], inicio = 0, cuadro = 0, grosor = 2;
+    let ancho, alto, cifras = [], sueltos = [], inicio = 0, cuadro = 0, grosor = 2, enVista = false;
 
     // Busca los puntos que dibujan cada cifra, con la misma letra de la página.
     function medir() {
@@ -137,6 +137,18 @@
       cuadro = requestAnimationFrame(paso);
     }
     const mostrarFijo = () => { cancelAnimationFrame(cuadro); cuadro = 0; sueltos = []; medir(); dibujar(99); };
+
+    // Cada cierto tiempo, mientras se ve la sección, estalla un fuego nuevo en un lugar al azar.
+    function estallido() {
+      const t = (performance.now() - inicio) / 1000;
+      const k = Math.floor(azar(0, 3));
+      sueltos = sueltos.filter((f) => t - f.sale < 4);
+      sueltos.push({ x: ancho * azar(0.1, 0.9), y: alto * azar(0.12, 0.55), radio: azar(60, 125), sale: t,
+        chispas: Array.from({ length: 60 }, (_, j) => ({ angulo: j * 0.1047, fuerza: j % 2 ? 1 : 0.55, color: COLORES[(k + j) % COLORES.length] })) });
+      if (!cuadro) cuadro = requestAnimationFrame(paso);
+    }
+    setInterval(() => { if (enVista && !quieto && !document.hidden && cuadro !== null) estallido(); }, 2400);
+    new IntersectionObserver(([x]) => { enVista = x.isIntersecting; }, { threshold: 0.2 }).observe(lienzo);
 
     // Si cambia el tamaño de la pantalla, el 2027 se vuelve a acomodar.
     let visto = false, anterior = 0;
