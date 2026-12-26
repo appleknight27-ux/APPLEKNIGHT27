@@ -216,11 +216,12 @@ tbody tr { border-top: 1px solid var(--linea); }
 .nosotros { position: relative; isolation: isolate; background: radial-gradient(120% 90% at 70% 0%, #2b2a38 0%, #101018 55%, #06060a 100%); color: #f5f1e6; overflow: clip; }
 #cielo { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .nosotros :focus-visible { outline-color: var(--rayo); }
-.nosotros .historia { display: grid; grid-template: "relato luces" auto "relato video" 1fr / 1.3fr 1fr; gap: 20px clamp(32px, 6vw, 104px); padding-block: clamp(28px, 3vw, 48px) 0; }
+.nosotros .historia { display: grid; grid-template: "relato luces" auto "relato video" auto / 1.3fr 1fr; gap: 20px clamp(32px, 6vw, 104px); padding-block: clamp(28px, 3vw, 48px) 0; }
 .relato { grid-area: relato; align-self: center; }
 .relato h1 { font-size: clamp(34px, 4.5vw, 68px); line-height: 1.03; letter-spacing: -.04em; }
 .relato p { max-width: 38em; margin-top: 16px; color: #d6dae4; }
-.relato p, .relato .lema { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.relato p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.relato .lema { text-align: left; }
 .relato .lema { max-width: 26em; margin-top: 22px; color: var(--oro); font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
 .ir { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
 .ir .enlace { display: inline-flex; align-items: center; }
@@ -233,7 +234,7 @@ tbody tr { border-top: 1px solid var(--linea); }
 .video { grid-area: video; }
 .video video { width: 100%; height: clamp(360px, 34vw, 500px); object-fit: cover; border-radius: 20px; background: #060608; }
 .video figcaption { padding-top: 12px; color: var(--plata); }
-.nosotros .valores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px clamp(28px, 4vw, 72px); padding-block: clamp(56px, 6vw, 88px) clamp(64px, 7vw, 104px); }
+.nosotros .valores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px clamp(28px, 4vw, 72px); padding-block: clamp(40px, 4vw, 64px) clamp(64px, 7vw, 104px); }
 .valores svg { width: clamp(110px, 11vw, 160px); height: auto; margin-bottom: 20px; stroke: var(--oro); stroke-width: 2.4; overflow: visible; }
 .valores .oro { stroke: var(--plata); }
 .valores h2 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; letter-spacing: -.02em; }
