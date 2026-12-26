@@ -519,8 +519,13 @@
   dibujarEjemplo();
   armarRueda();
   armarVideo();
-  vitrina.classList.add("llega");
-  setTimeout(() => vitrina.classList.remove("llega"), 1800);
+  // Los iPhone suben a la vitrina la primera vez que el cliente llega a ella.
+  new IntersectionObserver(([x], vigia) => {
+    if (!x.isIntersecting) return;
+    vigia.disconnect();
+    vitrina.classList.add("llega");
+    setTimeout(() => vitrina.classList.remove("llega"), 1800);
+  }).observe(vitrina);
   if (productoDeLaDireccion()) abrir(productoDeLaDireccion());
 
   // En el celular, el menú se cierra al elegir una sección.
