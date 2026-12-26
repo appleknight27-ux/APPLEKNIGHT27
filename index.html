@@ -93,6 +93,26 @@
   </div>
 </section>
 
+<!-- VIDEO CON SCROLL: las imágenes están en img/secuencia y las mueve js/secuencia.js -->
+<section class="abrir" id="abrir" aria-labelledby="abrir-titulo">
+  <div class="fijo ancho">
+    <div class="guion">
+      <h2 id="abrir-titulo">Así se abre un iPhone de Apple Knight</h2>
+      <ol>
+        <li><b>Abre la caja</b><span>Llega a tus manos en entrega presencial o por envío.</span></li>
+        <li><b>Saca tu iPhone</b><span>Va envuelto y protegido dentro de su caja.</span></li>
+        <li><b>Míralo por todos lados</b><span>Pantalla, bordes y cámaras, con calma.</span></li>
+        <li><b>Enciéndelo</b><span>Elige tu idioma y empieza a usarlo.</span></li>
+      </ol>
+      <a class="enlace" href="#inicio">Elegir mi iPhone</a>
+    </div>
+    <div class="toma">
+      <img src="img/secuencia/110.webp" alt="Manos de un cliente sosteniendo su iPhone recién encendido" width="540" height="960" loading="lazy">
+      <canvas width="540" height="960" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
+
 <!-- PORTADA Y PRESUPUESTO: los iPhone los pone js/app.js, ordenados por precio -->
 <section class="portada" id="inicio">
   <div class="saludo">
@@ -266,6 +286,7 @@
 <!-- FICHA: se abre al tocar un iPhone -->
 <dialog id="ficha" aria-labelledby="ficha-nombre"></dialog>
 
+<script src="js/secuencia.js"></script>
 <script src="js/productos.js"></script>
 <script src="js/medidas.js"></script>
 <script src="js/app.js"></script>

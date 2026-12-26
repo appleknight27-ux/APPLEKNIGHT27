@@ -17,6 +17,8 @@ La página está solo en tu computadora. Todavía no está publicada en internet
 | `index.html` | Los textos y el orden de las secciones | A veces |
 | `css/estilos.css` | Colores, tamaños y letras. Los colores están al inicio | A veces |
 | `js/app.js` | Hace funcionar la barra, el catálogo, la ficha, el comparador y la rueda | Mejor no |
+| `js/secuencia.js` | Mueve el video con scroll "Así se abre un iPhone": elige la imagen según cuánto baja la persona | Mejor no |
+| `img/secuencia/` | Las 120 imágenes de ese video, sacadas de `img/entrega-video.mp4`. No cambies sus nombres | No |
 | `img/` | Las fotos de los iPhone, los accesorios, el logo y el video | Para cambiar fotos |
 | `img/mini/` | Las mismas fotos de los iPhone en pequeño, para la portada | Solo si cambias una foto |
 | `img/rueda/` | Las fotos de clientes y equipos de la rueda | Para cambiar fotos |
